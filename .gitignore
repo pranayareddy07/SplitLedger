@@ -1,0 +1,10 @@
+# Java build output
+**/target/
+
+# IDE settings
+.vscode/
+
+# Local secrets
+.env
+.env.*
+!.env.example

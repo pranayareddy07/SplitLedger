@@ -12,4 +12,9 @@ public class GlobalExceptionHandler {
     public Map<String,String> handleInvalidArgument(IllegalArgumentException ex){
         return Map.of("error",ex.getMessage());
     }
+    @ExceptionHandler(GroupNotFoundException.class)
+    @ResponseStatus (HttpStatus.NOT_FOUND)
+    public Map<String,String> handleGroupNotFound(GroupNotFoundException ex){
+        return Map.of("error",ex.getMessage());
+    }
 }
