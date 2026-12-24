@@ -26,4 +26,16 @@ public class GlobalExceptionHandler {
     public Map<String, String> handleDuplicateEmails(DataIntegrityViolationException ex) {
         return Map.of("error", "Email already exists");
     }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleUserNotFound(UserNotFoundException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
+    @ExceptionHandler(AlreadyMemberException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleAlreadyMember(AlreadyMemberException ex) {
+        return Map.of("error", ex.getMessage());
+    }
 }
