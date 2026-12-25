@@ -1,8 +1,10 @@
 package com.splitledger.splitledger.service;
 
+import com.splitledger.splitledger.entity.User;
 import org.springframework.stereotype.Service;
-import java.util.List;
+import java.util.*;
 
+import com.splitledger.splitledger.dto.MemberResponse;
 import com.splitledger.splitledger.entity.GroupMember;
 import com.splitledger.splitledger.exception.AlreadyMemberException;
 import com.splitledger.splitledger.exception.GroupNotFoundException;
@@ -37,10 +39,16 @@ public class GroupMemberService {
         return memberRepository.save(new GroupMember(groupId, userId));
     }
 
-    public List<GroupMember> getMembers(Long groupId) {
+    public List<MemberResponse> getMembers(Long groupId) {
         if (!groupRepository.existsById(groupId)) {
             throw new GroupNotFoundException("Group not found: " + groupId);
         }
-        return memberRepository.findByGroupId(groupId);
+        List<MemberResponse> result = new ArrayList<>();
+        for (GroupMember member : memberRepository.findByGroupId(groupId)) {
+            User user = userRepository.findById(member.getUserId())
+                    .orElseThrow(() -> new UserNotFoundException("User not found: " + member.getUserId()));
+            result.add(new MemberResponse(user.getId(), user.getName(), user.getEmail()));
+        }
+        return result;
     }
 }

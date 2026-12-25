@@ -1,6 +1,7 @@
 package com.splitledger.splitledger.controller;
 
 import com.splitledger.splitledger.dto.AddMemberRequest;
+import com.splitledger.splitledger.dto.MemberResponse;
 
 import java.util.List;
 
@@ -27,7 +28,7 @@ public class GroupMemberController {
     }
 
     @GetMapping("/groups/{groupId}/members")
-    public List<GroupMember> getMembers(@PathVariable Long groupId) {
+    public List<MemberResponse> getMembers(@PathVariable Long groupId) {
         return service.getMembers(groupId);
     }
 
