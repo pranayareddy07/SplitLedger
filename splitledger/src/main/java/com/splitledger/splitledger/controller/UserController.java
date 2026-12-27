@@ -23,4 +23,5 @@ public class UserController {
         user.setEmail(request.getEmail());
         return service.createUser(user);
     }
+    
 }
