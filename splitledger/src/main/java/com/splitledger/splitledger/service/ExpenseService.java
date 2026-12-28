@@ -23,7 +23,7 @@ public class ExpenseService {
     private final GroupMemberRepository memberRepository;
     private final ExpenseRepository expenseRepository;
     private final ExpenseShareRepository shareRepository;
-
+   
     public ExpenseService(ExpenseGroupRepository groupRepository, GroupMemberRepository memberRepository,
             ExpenseRepository expenseRepository, ExpenseShareRepository shareRepository) {
         this.groupRepository = groupRepository;

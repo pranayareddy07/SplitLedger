@@ -26,7 +26,7 @@ public class BalanceCalculatorTest {
                 new ExpenseShare(2L, 2L, 10000),
                 new ExpenseShare(2L, 3L, 10000));
 
-        Map<Long, Long> result = BalanceCalculator.calculate(expenses, shares);
+        Map<Long, Long> result = BalanceCalculator.calculate(expenses, shares,List.of());
 
         assertEquals(Map.of(1L, 50000L, 2L, -10000L, 3L, -40000L), result);
     }
