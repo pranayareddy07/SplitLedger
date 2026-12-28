@@ -38,4 +38,9 @@ public class GlobalExceptionHandler {
     public Map<String, String> handleAlreadyMember(AlreadyMemberException ex) {
         return Map.of("error", ex.getMessage());
     }
+     @ExceptionHandler(InvalidSettlementException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleInvalidSettlementException(InvalidSettlementException ex) {
+        return Map.of("error", ex.getMessage());
+    }
 }
